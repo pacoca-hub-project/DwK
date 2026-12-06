@@ -16,5 +16,7 @@ Debloat-ware kit It is a series of software programs created in Brazil to enable
 2. os apps estão sujeitos a atualizações, versões antigas poderam ser instaladas ainda, mas não recomendadas.
 3. não podemos quebrar nosso propósito de jeito nenhum.
 
+# O'QUE SÃO?
+1. as versões são diferentes formas do mesmo softwares, que vai do mais completo (usable) e o mais leve (extreme), quanto mais perto do extreme, mais simplificado vai ficando, e vice e versa, essas versões são feitas para deixar um único software mais acolhedor e inteligente.
 
 obrigado por ler.
