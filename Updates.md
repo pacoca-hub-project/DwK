@@ -7,9 +7,6 @@ balanced (17kb)
 handy (17kb)
 usable (20kb)
 documentação:
-DOCUMENTAÇÃO – FAMÍLIA m.l (5 APKs)
-
-== BASE COMUM ==
 Pacote:        m.l  (activity m.l.A)
 Tipo:          Launcher (tela inicial) minimalista
 Categorias:    MAIN + HOME + DEFAULT + LAUNCHER
@@ -126,4 +123,144 @@ Menu ⋮ / config     -    -    -    -     X
 Confirmar remoção   -    -    -    -     X
 
 Ordem de evolução: base < lean < balanced
+< handy < usable
+
+# 1.0.1:
+adicionou M.b (micro.browser)
+versões:
+extreme (3kb)
+lean (17kb)
+balanced (21kb)
+handy (25kb)
+usable (29kb)
+documentação:
+Pacote:        m.b (extreme), m.b.lean, m.b.balanced,
+               m.b.handy, m.b.usable  (activity m.b.A)
+Tipo:          Navegador minimalista (WebView)
+Categorias:    MAIN + LAUNCHER (handy e usable também
+               aceitam links http/https)
+minSdk:        29 (Android 10) / targetSdk 34
+Rede:          INTERNET (única permissão)
+Manifest:      usesCleartextTraffic=true (aceita http),
+               allowBackup=false (menos o extreme)
+Busca:         texto com espaço ou sem ponto vira
+               busca no Google; senão abre o endereço
+               (adiciona https://)
+Idioma:        português
+NOTA:          cada versão tem pacote próprio, então
+               podem ficar instaladas juntas (todas
+               aparecem com o nome "m.b").
+
+== 1) browser_mini__4___1_.apk  (extreme, 3,0 KB) ==
+Permissão:     INTERNET
+Assinatura:    só v2 (sem META-INF), sem ícone
+Faz:
+- Barra de endereço/busca ("Buscar") + WebView
+- JavaScript e armazenamento DOM ligados
+- Links abrem dentro do app
+- Voltar = volta página; sem histórico, fecha
+Ao sair da tela (onStop):
+- chama clearApplicationUserData() e apaga tudo
+  do app, sempre, sem exceção
+Não tem: downloads, progresso, ícone, favoritos,
+histórico, menu, abas, tutorial
+
+== 2) m_b_4_lean__1_.apk  (lean, 16,8 KB) ==
+Pacote:        m.b.lean
+Assinatura:    v1+v2+v3, com ícone
+Herda o extreme e adiciona:
+- Barra de progresso do carregamento
+- Barra mostra a URL atual e seleciona tudo ao
+  tocar
+- Downloads pelo gerenciador do Android, na pasta
+  Downloads (envia cookies e User-Agent), com
+  aviso "Baixando: ..."
+- Links externos (intent:, etc.) abrem outro app
+- Zoom por pinça, página ajustada à tela
+- Avisos: "Não foi possível abrir o link" e
+  "Não foi possível baixar este arquivo"
+Ao sair: igual ao extreme (clearApplicationUserData),
+mas NÃO apaga ao sair para abrir um link externo ou
+baixar (flag "busy")
+Sem favoritos, menu, abas ou tutorial
+
+== 3) m_b_3_balanced__1_.apk  (balanced, 20,9 KB) ==
+Pacote:        m.b.balanced
+Herda o lean e adiciona:
+- Barra inferior ◀ ▶ 🔄 🏠
+- Menu ⋮ com:
+  · Favoritos (adicionar/remover, segure para
+    remover, "Limpar tudo", busca na lista sem
+    distinguir acentos)
+  · Compartilhar página
+  · Modo desktop (troca o User-Agent; lembra)
+  · Limpar dados agora
+- Ao sair NÃO apaga mais o app todo. Limpa só o
+  navegador: cookies, dados dos sites, cache,
+  senhas http e formulários. Favoritos ficam.
+- Mesma proteção "busy" para links externos
+  e downloads
+
+== 4) m_b_2_handy__1_.apk  (handy, 25,0 KB) ==
+Pacote:        m.b.handy
+Herda o balanced e adiciona:
+- Pode ser navegador padrão (abre links
+  http/https de outros apps; janela única,
+  launchMode singleTask)
+- Histórico
+- Buscar na página (barra com ▲ ▼ ✕)
+- Tamanho do texto (%, lembra, padrão 100)
+- Tutorial "Como usar" na 1ª abertura
+- Limpeza ao sair (cookies, cache e dados dos
+  sites). Favoritos e histórico ficam.
+
+== 5) m_b_1_usable__1_.apk  (usable, 29,1 KB, completo) ==
+Pacote:        m.b.usable
+Herda o handy e adiciona:
+- Abas: botão [n] lista as abas abertas; "Nova
+  aba", "Fechar aba", "Fechar atual"; links que
+  abrem em nova janela viram abas
+- Bloqueador de anúncios e rastreadores
+  (~34 domínios: doubleclick, googlesyndication,
+  criteo, taboola, google-analytics etc.), liga
+  e desliga no menu
+- Liga/desliga JavaScript
+- Auto-limpeza OPCIONAL. Pede confirmação:
+  "Permitir auto-limpeza?" (Permitir / Agora não)
+- Vídeo em tela cheia
+- Envio de arquivos em sites (seletor de arquivo)
+- Tutorial em passos (Próximo / Pular / OK)
+- "Sobre": "Navegador leve em WebView. Sem
+  contas, sem anúncios e sem coleta de dados
+  pelo app."
+- Botão Voltar inteligente: sai da tela cheia →
+  fecha a busca na página → volta página → fecha
+  aba → sai do app
+- Lembra: modo desktop, texto, JS, bloqueador,
+  auto-limpeza
+
+== RESUMO COMPARATIVO ==
+Recurso            ext  lean bal  handy usable
+Barra + WebView     X    X    X    X     X
+Progresso/ícone     -    X    X    X     X
+Downloads           -    X    X    X     X
+Links externos      -    X    X    X     X
+Favoritos           -    -    X    X     X
+Compartilhar        -    -    X    X     X
+Modo desktop        -    -    X    X     X
+Barra ◀ ▶ 🔄 🏠      -    -    X    X     X
+Histórico           -    -    -    X     X
+Buscar na página    -    -    -    X     X
+Tamanho do texto    -    -    -    X     X
+Navegador padrão    -    -    -    X     X
+Tutorial            -    -    -    X     X
+Abas                -    -    -    -     X
+Bloqueio anúncios   -    -    -    -     X
+Liga/desliga JS     -    -    -    -     X
+Tela cheia/upload   -    -    -    -     X
+Limpeza ao sair   total total nav  nav  opcional
+(total = apaga todo o app; nav = só dados
+do navegador)
+
+Ordem de evolução: extreme < lean < balanced
 < handy < usable
